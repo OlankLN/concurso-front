@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="header">
+    <div class="header-left">
+     <h1 routerLink="/cargos" style="cursor: pointer;">Quevedos</h1>
+    </div>
+    <div class="header-right">
+      <a class="btn-link" routerLink="/desempenho">Meus simulados</a>
+      @if (isMaster()) {
+        <a class="btn-secundario" routerLink="/questoes/cadastro">+ Cadastrar Questão</a>
+      }
+      <button type="button" class="btn-sair" (click)="sair()">Sair</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>Cargos disponíveis</h2>
+    <p class="subtitulo">Selecione o cargo para iniciar um simulado</p>
+
+    @if (carregando()) {
+      <p class="info">Carregando cargos...</p>
+    } @else {
+      <div class="cargos-lista">
+        @for (cargo of cargos(); track cargo.id) {
+          <div class="cargo-card">
+            <div class="cargo-info">
+              <h3>{{ cargo.nome }}</h3>
+              <p>{{ cargo.descricao }}</p>
+            </div>
+            <button type="button" class="btn-selecionar" (click)="iniciarSimulado(cargo.id)">
+              Selecionar
+            </button>
+          </div>
+        } @empty {
+          <div class="vazio">
+            <p>Nenhum cargo disponível ainda.</p>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

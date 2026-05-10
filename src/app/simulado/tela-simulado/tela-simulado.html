@@ -1,0 +1,89 @@
+<div class="container">
+  <div class="header">
+    <h1 routerLink="/cargos" style="cursor: pointer;">Quevedos</h1>
+    <button type="button" class="btn-sair" (click)="sair()">Sair</button>
+  </div>
+
+  <div class="content">
+    @if (carregando()) {
+      <p class="info">Carregando simulado...</p>
+
+    } @else if (erro(); as msg) {
+      <p class="erro" role="alert">{{ msg }}</p>
+      <button type="button" class="btn-secundario" (click)="sair()">Voltar</button>
+
+    } @else if (total() === 0) {
+      <p class="info">Este simulado não possui questões cadastradas.</p>
+      <button type="button" class="btn-secundario" (click)="sair()">Voltar</button>
+
+    } @else if (questaoAtual(); as q) {
+      <div class="progresso">
+        <p>
+          Questão <strong>{{ indiceAtual() + 1 }}</strong> de <strong>{{ total() }}</strong>
+          — Respondidas: {{ respondidas() }}/{{ total() }}
+        </p>
+      </div>
+
+      <article class="questao-card">
+        <p class="enunciado">{{ q.questao.enunciado }}</p>
+
+        @if (q.questao.imagemEnunciado) {
+          <img
+            class="imagem"
+            [src]="q.questao.imagemEnunciado"
+            alt="Imagem ilustrativa da questão"
+          />
+        }
+
+        <ul class="alternativas" role="radiogroup" aria-label="Alternativas">
+          @for (alt of q.questao.alternativas; track alt.id) {
+            <li>
+              <button
+                type="button"
+                role="radio"
+                class="alternativa"
+                [class.selecionada]="alternativaSelecionada() === alt.id"
+                [attr.aria-checked]="alternativaSelecionada() === alt.id"
+                [disabled]="enviando()"
+                (click)="selecionar(alt.id)"
+              >
+                <span class="alternativa-letra">{{ alt.ordem }}</span>
+                <span class="alternativa-texto">{{ alt.texto }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+
+        @if (erro(); as msg) {
+          <p class="erro" role="alert">{{ msg }}</p>
+        }
+      </article>
+
+      <div class="navegacao">
+        <button
+          type="button"
+          class="btn-secundario"
+          [disabled]="indiceAtual() === 0"
+          (click)="anterior()"
+        >
+          Anterior
+        </button>
+
+        @if (indiceAtual() < total() - 1) {
+          <button type="button" class="btn-principal" (click)="proxima()">
+            Próxima
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="btn-finalizar"
+            [disabled]="!podeFinalizar() || finalizando()"
+            (click)="finalizar()"
+          >
+            {{ finalizando() ? 'Finalizando...' : 'Finalizar simulado' }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>

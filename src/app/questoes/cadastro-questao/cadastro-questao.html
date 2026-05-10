@@ -1,0 +1,102 @@
+<div class="container">
+  <div class="header">
+    <h1 routerLink="/cargos" style="cursor: pointer;">Quevedos</h1>
+    <button type="button" class="btn-voltar" (click)="voltar()">Voltar</button>
+  </div>
+
+  <div class="content">
+    <h2>Cadastrar nova questão</h2>
+    <p class="subtitulo">Preencha o enunciado e suas alternativas.</p>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="salvar()">
+      <div class="campo">
+        <label for="enunciado">Enunciado</label>
+        <textarea
+          id="enunciado"
+          formControlName="enunciado"
+          rows="5"
+          placeholder="Digite o enunciado da questão"
+        ></textarea>
+        @if (form.controls.enunciado.touched && form.controls.enunciado.invalid) {
+          <p class="erro" role="alert">Informe ao menos 10 caracteres.</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="imagemEnunciado">URL da imagem (opcional)</label>
+        <input
+          id="imagemEnunciado"
+          type="url"
+          formControlName="imagemEnunciado"
+          placeholder="https://..."
+        />
+      </div>
+
+      <div class="campo">
+        <label for="disciplinaId">ID da disciplina</label>
+        <input
+          id="disciplinaId"
+          type="number"
+          min="1"
+          formControlName="disciplinaId"
+        />
+        @if (form.controls.disciplinaId.touched && form.controls.disciplinaId.invalid) {
+          <p class="erro" role="alert">Informe um ID válido.</p>
+        }
+      </div>
+
+      <fieldset class="alternativas-fieldset" formArrayName="alternativas">
+        <legend>Alternativas</legend>
+
+        @for (alt of alternativas.controls; let i = $index; track $index) {
+          <div class="alternativa-item" [formGroupName]="i">
+            <label class="correta-label">
+              <input
+                type="radio"
+                name="correta"
+                [checked]="alt.controls.correta.value"
+                (change)="marcarComoCorreta(i)"
+              />
+              Correta
+            </label>
+
+            <input
+              class="alternativa-texto"
+              type="text"
+              formControlName="texto"
+              [attr.placeholder]="'Alternativa ' + (i + 1)"
+              [attr.aria-label]="'Texto da alternativa ' + (i + 1)"
+            />
+
+            <button
+              type="button"
+              class="btn-remover"
+              [disabled]="alternativas.length <= 2"
+              (click)="removerAlternativa(i)"
+              aria-label="Remover alternativa"
+            >
+              ×
+            </button>
+          </div>
+        }
+
+        <button type="button" class="btn-adicionar" (click)="adicionarAlternativa()">
+          + Adicionar alternativa
+        </button>
+      </fieldset>
+
+      @if (erro(); as msg) {
+        <p class="erro" role="alert">{{ msg }}</p>
+      }
+      @if (sucesso()) {
+        <p class="sucesso" role="status">Questão cadastrada com sucesso!</p>
+      }
+
+      <div class="acoes">
+        <button type="submit" class="btn-salvar" [disabled]="enviando()">
+          {{ enviando() ? 'Salvando...' : 'Salvar questão' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

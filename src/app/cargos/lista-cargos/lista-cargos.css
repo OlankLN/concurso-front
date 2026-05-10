@@ -1,0 +1,130 @@
+.container {
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+.header {
+  background-color: #1a237e;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  color: white;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.header-right {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn-secundario {
+  padding: 0.5rem 1rem;
+  background-color: white;
+  color: #1a237e;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-link {
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+}
+
+.btn-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.info {
+  color: #666;
+  text-align: center;
+  padding: 2rem;
+}
+
+.btn-sair {
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  color: white;
+  border: 1px solid white;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.content {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.content h2 {
+  color: #1a237e;
+  margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.cargos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cargo-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cargo-info h3 {
+  margin: 0 0 0.5rem;
+  color: #1a237e;
+}
+
+.cargo-info p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.btn-selecionar {
+  padding: 0.6rem 1.5rem;
+  background-color: #1a237e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.btn-selecionar:hover {
+  background-color: #283593;
+}
+
+.vazio {
+  text-align: center;
+  color: #999;
+  padding: 3rem;
+}

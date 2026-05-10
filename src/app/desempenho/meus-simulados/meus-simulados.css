@@ -1,0 +1,186 @@
+.container {
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+.header {
+  background-color: #1a237e;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  color: white;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.btn-voltar {
+  color: white;
+  text-decoration: none;
+  border: 1px solid white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.content {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.content h2 {
+  color: #1a237e;
+  margin: 0 0 0.25rem;
+}
+
+.subtitulo {
+  color: #666;
+  margin: 0 0 1.5rem;
+}
+
+.resumo {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.resumo-item {
+  flex: 1;
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.resumo-label {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.resumo-valor {
+  color: #1a237e;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.simulados-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.simulado-card {
+  background: white;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.simulado-info h3 {
+  margin: 0 0 0.25rem;
+  color: #1a237e;
+  font-size: 1rem;
+}
+
+.simulado-info p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.simulado-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.concluido {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.em-andamento {
+  background: #fff3e0;
+  color: #ef6c00;
+}
+
+.pontuacao {
+  color: #1a237e;
+  font-size: 1.25rem;
+}
+
+.btn-continuar {
+  padding: 0.5rem 1rem;
+  background: #1a237e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-continuar:hover {
+  background: #283593;
+}
+
+.vazio {
+  text-align: center;
+  color: #999;
+  padding: 3rem;
+  background: white;
+  border-radius: 12px;
+}
+
+.info {
+  text-align: center;
+  color: #666;
+  padding: 2rem;
+}
+
+.erro {
+  color: #b00020;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.btn-deletar {
+  padding: 0.4rem 0.6rem;
+  background: transparent;
+  color: #c62828;
+  border: 1px solid #c62828;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  line-height: 1;
+}
+
+.btn-deletar:hover:not(:disabled) {
+  background: #c62828;
+  color: white;
+}
+
+.btn-deletar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

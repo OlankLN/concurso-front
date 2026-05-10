@@ -1,0 +1,46 @@
+<div class="login-container">
+  <form class="login-card" [formGroup]="form" (ngSubmit)="entrar()">
+    <h1 routerLink="/cargos" style="cursor: pointer;">Quevedos</h1>
+    <p class="subtitulo">Estude e conquiste seu futuro!</p>
+
+    <div class="campo">
+      <label for="email">E-mail</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="seu@email.com"
+        autocomplete="email"
+      />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <p class="erro" role="alert">Informe um e-mail válido.</p>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="senha">Senha</label>
+      <input
+        id="senha"
+        type="password"
+        formControlName="senha"
+        placeholder="••••••••"
+        autocomplete="current-password"
+      />
+      @if (form.controls.senha.touched && form.controls.senha.invalid) {
+        <p class="erro" role="alert">A senha deve ter ao menos 6 caracteres.</p>
+      }
+    </div>
+
+    @if (erro(); as msg) {
+      <p class="erro" role="alert">{{ msg }}</p>
+    }
+
+    <button type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Entrando...' : 'Entrar' }}
+    </button>
+
+    <p class="cadastro">
+      Não tem uma conta? <a routerLink="/register">Cadastre-se</a>
+    </p>
+  </form>
+</div>

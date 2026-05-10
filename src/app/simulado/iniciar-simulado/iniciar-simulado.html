@@ -1,0 +1,35 @@
+<div class="container">
+
+  <div class="header">
+    <button class="btn-voltar" (click)="voltar()">← Voltar</button>
+    <h1>Iniciar Simulado</h1>
+  </div>
+
+  <div class="content">
+
+    <div class="carregando" *ngIf="carregando()">
+      <p>Carregando...</p>
+    </div>
+
+    <div class="cargo-card" *ngIf="cargo()">
+      <h2>{{ cargo()!.nome }}</h2>
+      <p>{{ cargo()!.descricao }}</p>
+    </div>
+
+    <div class="form-card" *ngIf="!carregando()">
+
+      <p class="erro" *ngIf="erro()">{{ erro() }}</p>
+
+      <button
+        type="button"
+        class="btn-iniciar"
+        (click)="iniciar()"
+        [disabled]="enviando()"
+      >
+        {{ enviando() ? 'Iniciando...' : 'Iniciar Simulado' }}
+      </button>
+
+    </div>
+
+  </div>
+</div>

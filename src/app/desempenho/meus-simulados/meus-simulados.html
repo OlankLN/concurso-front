@@ -1,0 +1,65 @@
+<div class="container">
+  <div class="header">
+    <h1 routerLink="/cargos" style="cursor: pointer;">Quevedos</h1>
+    <a class="btn-voltar" routerLink="/cargos">Voltar aos cargos</a>
+  </div>
+
+  <div class="content">
+    <h2>Meus simulados</h2>
+    <p class="subtitulo">Acompanhe seu histórico e desempenho.</p>
+
+    @if (carregando()) {
+      <p class="info">Carregando histórico...</p>
+    } @else {
+      @if (simulados().length > 0) {
+        <div class="resumo">
+          <div class="resumo-item">
+            <span class="resumo-label">Total</span>
+            <span class="resumo-valor">{{ simulados().length }}</span>
+          </div>
+          <div class="resumo-item">
+            <span class="resumo-label">Média de pontuação</span>
+            <span class="resumo-valor">{{ mediaPontuacao() }}%</span>
+          </div>
+        </div>
+      }
+
+      <ul class="simulados-lista">
+        @for (s of simulados(); track s.id) {
+          <li class="simulado-card">
+            <div class="simulado-info">
+              <h3>Simulado</h3>
+              <p>{{ s.quantidadeQuestoes }} questões</p>
+            </div>
+            <div class="simulado-status">
+              @if (s.finalizado) {
+                <span class="badge concluido">Concluído</span>
+                <strong class="pontuacao">{{ s.pontuacao }}%</strong>
+              } @else {
+                <span class="badge em-andamento">Em andamento</span>
+                <button type="button" class="btn-continuar" (click)="continuar(s.id)">
+                  Continuar
+                </button>
+              }
+              <button
+                type="button"
+                class="btn-deletar"
+                [disabled]="deletando() === s.id"
+                (click)="deletar(s.id)"
+                title="Excluir simulado"
+              >
+                {{ deletando() === s.id ? '...' : '🗑' }}
+              </button>
+            </div>
+          </li>
+        } @empty {
+          <p class="vazio">Você ainda não realizou nenhum simulado.</p>
+        }
+      </ul>
+
+      @if (erro(); as msg) {
+        <p class="erro" role="alert">{{ msg }}</p>
+      }
+    }
+  </div>
+</div>

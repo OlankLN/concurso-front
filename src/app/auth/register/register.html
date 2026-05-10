@@ -1,0 +1,60 @@
+<div class="register-container">
+  <form class="register-card" [formGroup]="form" (ngSubmit)="cadastrar()">
+    <h1 routerLink="/cargos" style="cursor: pointer;">Quevedos</h1>
+    <p class="subtitulo">Crie sua conta</p>
+
+    <div class="campo">
+      <label for="nome">Nome</label>
+      <input
+        id="nome"
+        type="text"
+        formControlName="nome"
+        placeholder="Seu nome completo"
+        autocomplete="name"
+      />
+      @if (form.controls.nome.touched && form.controls.nome.invalid) {
+        <p class="erro" role="alert">Informe ao menos 2 caracteres.</p>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="email">E-mail</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="seu@email.com"
+        autocomplete="email"
+      />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <p class="erro" role="alert">Informe um e-mail válido.</p>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="senha">Senha</label>
+      <input
+        id="senha"
+        type="password"
+        formControlName="senha"
+        placeholder="••••••••"
+        autocomplete="new-password"
+      />
+      @if (form.controls.senha.touched && form.controls.senha.invalid) {
+        <p class="erro" role="alert">A senha deve ter ao menos 6 caracteres.</p>
+      }
+    </div>
+
+    @if (erro(); as msg) {
+      <p class="erro" role="alert">{{ msg }}</p>
+    }
+
+    <button type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Cadastrando...' : 'Cadastrar' }}
+    </button>
+
+    <p class="login">
+      Já tem uma conta? <a routerLink="/login">Entrar</a>
+    </p>
+  </form>
+</div>
